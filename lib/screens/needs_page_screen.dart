@@ -95,7 +95,7 @@ class NeedsPageScreen extends StatelessWidget {
                         'Destek: ${needs[index]['raised']} / ${needs[index]['total']}',
                         style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w500),
                       ),
-                      Text('${(progress * 100).toInt()}%', style: const TextStyle(fontSize: 13, Colors.grey)),
+                      Text('${(progress * 100).toInt()}%', style: const TextStyle(fontSize: 13, color: Colors.grey)),
                     ],
                   ),
                   const SizedBox(height: 8),
