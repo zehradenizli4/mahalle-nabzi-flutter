@@ -15,11 +15,22 @@ class MahalleNabziApp extends StatelessWidget {
       theme: ThemeData(
         useMaterial3: true,
         colorScheme: ColorScheme.fromSeed(
-          seedColor: const Color(0xFFFFD700), // Web sitene uyumlu Gold renk
+          seedColor: const Color(0xFFFFD700), 
           brightness: Brightness.light,
         ),
+
+
+          appBarTheme: const AppBarTheme(
+          backgroundColor: Colors.transparent, 
+          elevation: 0,                        
+          centerTitle: true,                   
+          iconTheme: IconThemeData(color: Colors.black), 
+        ),
+    
+
+
       ),
-      home: const SplashScreen(), // Doğrudan Splash Screen'e yönlendiriyoruz
+      home: const SplashScreen(), 
     );
   }
 }
