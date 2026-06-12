@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:mahalle_nabzi_flutter/screens/login_screen.dart';
 
 class OnboardingScreen extends StatefulWidget {
   const OnboardingScreen({super.key});
@@ -74,26 +75,33 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                
-                  TextButton(
-                    onPressed: () {
-                    
-                    },
-                    child: const Text('Atla', style: TextStyle(color: Colors.grey)),
-                  ),
+                  
+          TextButton(
+             onPressed: () {
+               Navigator.of(context).pushReplacement(
+                 MaterialPageRoute(builder: (context) => const LoginScreen()),
+              );
+         },
+        child: const Text('Atla', style: TextStyle(color: Colors.grey)),
+         ),
                  
-                  ElevatedButton(
-                    onPressed: () {
-                      if (_currentPage == _onboardingData.length - 1) {
-                       
-                      } else {
-                        _pageController.nextPage(
-                          duration: const Duration(milliseconds: 300),
-                          curve: Curves.ease,
-                        );
-                      }
-                    },
-                    child: Text(_currentPage == _onboardingData.length - 1 ? 'Başla' : 'İleri'),
-                  ),
+                 
+ElevatedButton(
+  onPressed: () {
+    if (_currentPage == _onboardingData.length - 1) {
+      // BURAYI GÜNCELLEDİK: Son sayfada Başla'ya basınca Login'e uçuracak
+      Navigator.of(context).pushReplacement(
+        MaterialPageRoute(builder: (context) => const LoginScreen()),
+      );
+    } else {
+      _pageController.nextPage(
+        duration: const Duration(milliseconds: 300),
+        curve: Curves.ease,
+      );
+    }
+  },
+  child: Text(_currentPage == _onboardingData.length - 1 ? 'Başla' : 'İleri'),
+),
                 ],
               ),
             ),
