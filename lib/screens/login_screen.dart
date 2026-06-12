@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:mahalle_nabzi_flutter/screens/register_screen.dart'; 
-
+import 'package:mahalle_nabzi_flutter/screens/register_screen.dart';
+import 'package:mahalle_nabzi_flutter/screens/main_navigation_screen.dart'; 
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
 
@@ -59,25 +59,27 @@ class _LoginScreenState extends State<LoginScreen> {
               ),
               const SizedBox(height: 24),
 
+              
               ElevatedButton(
                 onPressed: () {
-                  // Şimdilik boş
+                  
+                  Navigator.of(context).pushReplacement(
+                    MaterialPageRoute(builder: (context) => const MainNavigationScreen()),
+                  );
                 },
                 style: ElevatedButton.styleFrom(
                   padding: const EdgeInsets.symmetric(vertical: 16),
                 ),
                 child: const Text('Giriş Yap', style: TextStyle(fontSize: 16)),
               ),
-              const SizedBox(height: 24), // Butonla yazı arasında boşluk
+              const SizedBox(height: 24),
 
-              // YENİ EKLENEN KISIM: Kayıt Ol Yönlendirmesi
               Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   const Text('Henüz hesabınız yok mu? '),
                   GestureDetector(
                     onTap: () {
-                      // Tıklanınca Kayıt Ol ekranına gönderir
                       Navigator.of(context).push(
                         MaterialPageRoute(builder: (context) => const RegisterScreen()),
                       );
