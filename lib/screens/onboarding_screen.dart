@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:mahalle_nabzi_flutter/screens/login_screen.dart';
+import 'package:mahalle_nabzi_flutter/screens/login_screen.dart'; // Bu zaten eklediğin import
 
 class OnboardingScreen extends StatefulWidget {
   const OnboardingScreen({super.key});
@@ -12,7 +12,6 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
   final PageController _pageController = PageController();
   int _currentPage = 0;
 
-  
   final List<Map<String, String>> _onboardingData = [
     {
       'title': 'Mahallenizin Nabzını Tutun',
@@ -34,7 +33,6 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
       body: SafeArea(
         child: Column(
           children: [
-           
             Expanded(
               child: PageView.builder(
                 controller: _pageController,
@@ -49,7 +47,6 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                   child: Column(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-                     
                       Icon(Icons.location_on, size: 100, color: Theme.of(context).primaryColor),
                       const SizedBox(height: 40),
                       Text(
@@ -68,40 +65,36 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                 ),
               ),
             ),
-            
             Padding(
               padding: const EdgeInsets.all(20.0),
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-               
-                  
-          TextButton(
-             onPressed: () {
-               Navigator.of(context).pushReplacement(
-                 MaterialPageRoute(builder: (context) => const LoginScreen()),
-              );
-         },
-        child: const Text('Atla', style: TextStyle(color: Colors.grey)),
-         ),
-                 
-                 
-ElevatedButton(
-  onPressed: () {
-    if (_currentPage == _onboardingData.length - 1) {
-      // BURAYI GÜNCELLEDİK: Son sayfada Başla'ya basınca Login'e uçuracak
-      Navigator.of(context).pushReplacement(
-        MaterialPageRoute(builder: (context) => const LoginScreen()),
-      );
-    } else {
-      _pageController.nextPage(
-        duration: const Duration(milliseconds: 300),
-        curve: Curves.ease,
-      );
-    }
-  },
-  child: Text(_currentPage == _onboardingData.length - 1 ? 'Başla' : 'İleri'),
-),
+                  // ÇALIŞAN ATLA BUTONU
+                  TextButton(
+                    onPressed: () {
+                      Navigator.of(context).pushReplacement(
+                        MaterialPageRoute(builder: (context) => const LoginScreen()),
+                      );
+                    },
+                    child: const Text('Atla', style: TextStyle(color: Colors.grey)),
+                  ),
+                  // ÇALIŞAN İLERİ / BAŞLA BUTONU
+                  ElevatedButton(
+                    onPressed: () {
+                      if (_currentPage == _onboardingData.length - 1) {
+                        Navigator.of(context).pushReplacement(
+                          MaterialPageRoute(builder: (context) => const LoginScreen()),
+                        );
+                      } else {
+                        _pageController.nextPage(
+                          duration: const Duration(milliseconds: 300),
+                          curve: Curves.ease,
+                        );
+                      }
+                    },
+                    child: Text(_currentPage == _onboardingData.length - 1 ? 'Başla' : 'İleri'),
+                  ),
                 ],
               ),
             ),
