@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:mahalle_nabzi_flutter/screens/register_screen.dart'; 
 
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
@@ -8,7 +9,6 @@ class LoginScreen extends StatefulWidget {
 }
 
 class _LoginScreenState extends State<LoginScreen> {
- 
   final TextEditingController _emailController = TextEditingController();
   final TextEditingController _passwordController = TextEditingController();
 
@@ -22,7 +22,6 @@ class _LoginScreenState extends State<LoginScreen> {
             mainAxisAlignment: MainAxisAlignment.center,
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-            
               Icon(Icons.location_on, size: 80, color: Theme.of(context).primaryColor),
               const SizedBox(height: 16),
               const Text(
@@ -49,10 +48,9 @@ class _LoginScreenState extends State<LoginScreen> {
               ),
               const SizedBox(height: 16),
 
-           
               TextField(
                 controller: _passwordController,
-                obscureText: true, 
+                obscureText: true,
                 decoration: const InputDecoration(
                   labelText: 'Şifre',
                   prefixIcon: Icon(Icons.lock_outline),
@@ -63,12 +61,36 @@ class _LoginScreenState extends State<LoginScreen> {
 
               ElevatedButton(
                 onPressed: () {
-                  
+                  // Şimdilik boş
                 },
-                style: ElevatedButtonStyleFrom(
+                style: ElevatedButton.styleFrom(
                   padding: const EdgeInsets.symmetric(vertical: 16),
                 ),
                 child: const Text('Giriş Yap', style: TextStyle(fontSize: 16)),
+              ),
+              const SizedBox(height: 24), // Butonla yazı arasında boşluk
+
+              // YENİ EKLENEN KISIM: Kayıt Ol Yönlendirmesi
+              Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  const Text('Henüz hesabınız yok mu? '),
+                  GestureDetector(
+                    onTap: () {
+                      // Tıklanınca Kayıt Ol ekranına gönderir
+                      Navigator.of(context).push(
+                        MaterialPageRoute(builder: (context) => const RegisterScreen()),
+                      );
+                    },
+                    child: Text(
+                      'Kayıt Ol',
+                      style: TextStyle(
+                        color: Theme.of(context).primaryColor,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+                  ),
+                ],
               ),
             ],
           ),
@@ -76,9 +98,4 @@ class _LoginScreenState extends State<LoginScreen> {
       ),
     );
   }
-}
-
-
-ButtonStyle ElevatedButtonStyleFrom({required EdgeInsets padding}) {
-  return ElevatedButton.styleFrom(padding: padding);
 }
