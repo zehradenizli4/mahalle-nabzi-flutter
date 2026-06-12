@@ -1,15 +1,103 @@
 import 'package:flutter/material.dart';
 
-class OnboardingScreen extends StatelessWidget {
+class OnboardingScreen extends StatefulWidget {
   const OnboardingScreen({super.key});
 
   @override
+  State<OnboardingScreen> createState() => _OnboardingScreenState();
+}
+
+class _OnboardingScreenState extends State<OnboardingScreen> {
+  final PageController _pageController = PageController();
+  int _currentPage = 0;
+
+  
+  final List<Map<String, String>> _onboardingData = [
+    {
+      'title': 'Mahallenizin Nabzını Tutun',
+      'description': 'Mahallenizdeki tüm gelişmelerden, duyurulardan ve etkinliklerden anında haberdar olun.',
+    },
+    {
+      'title': 'Dayanışma ve Yardımlaşma',
+      'description': 'İhtiyaç sahipleriyle yardımseverleri bir araya getiren güvenli mahalle ağını keşfedin.',
+    },
+    {
+      'title': 'Birlikte Daha Güçlüyüz',
+      'description': 'Mahalle sakinleri olarak el ele verin, yerel dayanışmanın gücünü mobilde yaşayın.',
+    },
+  ];
+
+  @override
   Widget build(BuildContext context) {
-    return const Scaffold(
-      body: Center(
-        child: Text(
-          'MahalleNabzı Tanıtım Ekranına Hoş Geldiniz!',
-          style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
+    return Scaffold(
+      body: SafeArea(
+        child: Column(
+          children: [
+           
+            Expanded(
+              child: PageView.builder(
+                controller: _pageController,
+                onPageChanged: (index) {
+                  setState(() {
+                    _currentPage = index;
+                  });
+                },
+                itemCount: _onboardingData.length,
+                itemBuilder: (context, index) => Padding(
+                  padding: const EdgeInsets.all(40.0),
+                  child: Column(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                     
+                      Icon(Icons.location_on, size: 100, color: Theme.of(context).primaryColor),
+                      const SizedBox(height: 40),
+                      Text(
+                        _onboardingData[index]['title']!,
+                        textAlign: TextAlign.center,
+                        style: const TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
+                      ),
+                      const SizedBox(height: 20),
+                      Text(
+                        _onboardingData[index]['description']!,
+                        textAlign: TextAlign.center,
+                        style: const TextStyle(fontSize: 16, color: Colors.grey),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+            
+            Padding(
+              padding: const EdgeInsets.all(20.0),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+               
+                  TextButton(
+                    onPressed: () {
+                    
+                    },
+                    child: const Text('Atla', style: TextStyle(color: Colors.grey)),
+                  ),
+                 
+                  ElevatedButton(
+                    onPressed: () {
+                      if (_currentPage == _onboardingData.length - 1) {
+                       
+                      } else {
+                        _pageController.nextPage(
+                          duration: const Duration(milliseconds: 300),
+                          curve: Curves.ease,
+                        );
+                      }
+                    },
+                    child: Text(_currentPage == _onboardingData.length - 1 ? 'Başla' : 'İleri'),
+                  ),
+                ],
+              ),
+            ),
+          ],
         ),
       ),
     );
