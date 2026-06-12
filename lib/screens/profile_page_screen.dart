@@ -76,7 +76,7 @@ class ProfilePageScreen extends StatelessWidget {
                     Row(
                       mainAxisAlignment: MainAxisAlignment.spaceAround,
                       children: [
-                        _buildBadge(context, Icons.MenuBook, 'Kitap Dostu'),
+                        _buildBadge(context, Icons.menu_book, 'Kitap Dostu'),
                         _buildBadge(context, Icons.pets, 'Hayvansever'),
                         _buildBadge(context, Icons.volunteer_activism, 'Gönüllü'),
                       ],

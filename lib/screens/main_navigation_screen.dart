@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:mahalle_nabzi_flutter/screens/home_page_screen.dart';
-import 'package:mahalle_nabzi_flutter/screens/needs_page_screen.dart'; 
+import 'package:mahalle_nabzi_flutter/screens/needs_page_screen.dart';
+import 'package:mahalle_nabzi_flutter/screens/profile_page_screen.dart'; // Son import
 
 class MainNavigationScreen extends StatefulWidget {
   const MainNavigationScreen({super.key});
@@ -12,10 +13,11 @@ class MainNavigationScreen extends StatefulWidget {
 class _MainNavigationScreenState extends State<MainNavigationScreen> {
   int _selectedIndex = 0;
 
+  
   final List<Widget> _pages = [
     const HomePageScreen(),
-    const NeedsPageScreen(), 
-    const Scaffold(body: Center(child: Text('Profilim Sayfası', style: TextStyle(fontSize: 20)))),
+    const NeedsPageScreen(),
+    const ProfilePageScreen(), 
   ];
 
   @override
